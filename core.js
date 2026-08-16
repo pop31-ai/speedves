@@ -150,7 +150,8 @@ function at(T,a){
     x:lerp(T.X[i0],T.X[i1],f), y:lerp(T.Y[i0],T.Y[i1],f),
     nx:lerp(T.NX[i0],T.NX[i1],f), ny:lerp(T.NY[i0],T.NY[i1],f),
     h:lerp(T.hA[i0],T.hA[i1],f),
-    surf:T.surfA[i0], crest:!!T.crestA[i0],
+    surf:T.surfA[i0],
+    crest:T.crestA[i0]||T.crestA[(i0+3)%T.M]||T.crestA[(i0+6)%T.M],
     slope:(T.hA[i1]-T.hA[i0])/Math.max(1,T.dsA[i0]),
     curv:T.curvA[i0],
     ang:lerp(T.angA[i0],T.angA[i1],f)
